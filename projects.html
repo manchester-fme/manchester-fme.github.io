@@ -1,0 +1,44 @@
+---
+layout: default
+title: Projects
+---
+
+<section class="project-list">
+    {% comment %}
+    Sort the projects by date, putting those without dates last
+    {% endcomment %}
+    {% assign projects_by_date = site.projects | sort: 'last-updated', 'first' | reverse %}
+    {% for project in projects_by_date %}
+        {% if project.link %}
+            {% assign proj-url = project.link %}
+        {% else %}
+            {% capture proj-url %}{{ site.base }}{{ project.url }}{% endcapture %}
+        {% endif %}
+        <div class="project-item">
+            {% if project.image %}
+                {% assign imgurl = project.image %}
+                {% capture init %}{{ project.image | slice: 0,1 }}{% endcapture %}
+                {% if init == "/" %}
+                    {% capture imgurl %}{{ site.base }}{{ project.image }}{% endcapture %}
+                {% endif %}
+                <a class="project-logo" href="{{ proj-url }}">
+                    <img src="{{ imgurl }}" alt="{{ project.title }} logo">
+                </a>
+            {% endif %}
+            <div class="project-body">
+                <h4 class="project-title">
+                    <a href="{{ proj-url }}">{{ project.title }}</a>
+                    {% if project.github %}
+                        <a href="https://github.com/{{ project.github }}" class="project-badge">
+                            <img src="https://img.shields.io/github/stars/{{ project.github }}?style=social" alt="GitHub stars">
+                        </a>
+                    {% endif %}
+                </h4>
+                {% if project.subtitle %}
+                    <h6 class="text-muted">{{ project.subtitle }}</h6>
+                {% endif %}
+                {{ project.description | markdownify }}
+            </div>
+        </div>
+    {% endfor %}
+</section>
