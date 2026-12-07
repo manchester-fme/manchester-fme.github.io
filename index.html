@@ -16,13 +16,12 @@ role-tables:
     image: true 
 
 ---
-<section>
-<img src="img/banner.png" alt="FME Lab Logo" style="max-height: 100%; max-width: 100%; height: auto; opacity: 0.8;">
-
-</section>
-<section>
-
-<div style="display: block; align-items: stretch;font-size:100%" class="jumbotron">
+<section class="intro row">
+<div class="col-md-6 intro-photo">
+  <img src="img/group-banner.jpg" alt="FME Lab members in front of the University of Manchester">
+</div>
+<div class="col-md-6">
+<div class="jumbotron intro-text">
     <p>
       The <strong>Formal Methods Engineering (FME) Lab</strong>, part of the
       <a href="https://www.cs.manchester.ac.uk/research/expertise/systems-and-software-security/">Software and Systems Security group</a>
@@ -39,7 +38,8 @@ role-tables:
       <li>Formal Methods</li>
       <li>Security</li>
     </ul>
-    </div> 
+    </div>
+</div>
 </div>
 </section>
 
@@ -62,7 +62,6 @@ role-tables:
 <section>
 <div id="people">
     <h2>People</h2>
-    <br />
 
 <!-- ================= NON-ALUMNI ================= -->
 {% for role-table in page.role-tables %}
@@ -83,7 +82,7 @@ role-tables:
 
 <!-- ================= ALUMNI ================= -->
 <!--<br />-->
-<h3>Alumni</h3>
+<h3 class="section-title">Alumni</h3>
 
 {% for role-table in page.role-tables %}
   <section class="people row">
@@ -101,7 +100,7 @@ role-tables:
 
 <!-- ================= FORMER Members ================= -->
 <!--<br />-->
-<h3>Previous Interns</h3>
+<h3 class="section-title">Previous Interns</h3>
 
 <section class="people row">
   <div class="col-12">

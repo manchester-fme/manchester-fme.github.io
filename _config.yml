@@ -31,10 +31,10 @@ collections:
 
 # Navigation bar links.
 navigation:
-  - title: Home
-    link: /
   - title: People 
     link: /#people
+  - title: Projects
+    link: /projects.html
   #- title: Publications
     #link: /publications.html
   #- title: Impact 

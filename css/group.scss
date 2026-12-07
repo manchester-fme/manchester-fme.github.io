@@ -73,6 +73,42 @@ a > .fa {
     font-size: 125%
 }
 
+/* Home intro: group photo beside the lab description */
+.intro {
+    margin-bottom: 1.5em;
+}
+.intro-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(40, 20, 70, 0.18);
+}
+.intro-text {
+    height: 100%;
+    text-align: left;
+    margin-bottom: 0;
+    font-size: 100%;
+    line-height: 1.6;
+    padding: 1.25em 1.4em 0.5em;
+    border-radius: 8px;
+    border-left: 4px solid #64308C;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.intro-text ul {
+    text-align: left;
+    padding-left: 1.2em;
+    margin-bottom: 0.5em;
+}
+@media (max-width: 767px) {
+    .intro-photo { margin-bottom: 1em; }
+    .intro-photo img { height: auto; }
+}
+
 .jumbotron-green{
     background-color:white;
     font-size:90%;
@@ -101,6 +137,39 @@ ul.news {
 
 #news ul {
     font-size: 90%;
+    list-style: none;
+    padding-left: 0;
+
+    li {
+        // hanging indent so wrapped lines align with the text, not the date
+        padding: 0.1em 0 0.1em 4.4em;
+        text-indent: -4.4em;
+    }
+
+    li > b:first-child {
+        display: inline-block;
+        width: 4.4em;
+        text-indent: 0;
+        color: $manchester-violet;
+    }
+}
+
+/* Short accent bar under section headings */
+#news h2, #people h2, h3.section-title {
+    position: relative;
+    padding-bottom: 0.3em;
+    margin-bottom: 0.6em;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 2.5em;
+        height: 3px;
+        border-radius: 2px;
+        background: $manchester-yellow;
+    }
 }
 
 @media (min-width: 576px) {
@@ -160,11 +229,20 @@ section {
 .person {
     font-size:85%;
 
-    margin-bottom: 40px;
+    margin-bottom: 28px;
 
     .profile {
         height: 80px;
         width: 80px;
+        border: 3px solid white;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px $manchester-violet-20, 0 3px 10px rgba(40, 20, 70, 0.15);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    &:hover .profile {
+        transform: translateY(-2px);
+        box-shadow: 0 0 0 2px $manchester-violet, 0 6px 14px rgba(40, 20, 70, 0.22);
     }
 
     .bio {
@@ -271,4 +349,43 @@ li.nav-link active {
             padding-right: 20px;
         }
     }
+}
+
+/* Projects page */
+.project-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+.project-item:last-child {
+  border-bottom: none;
+}
+.project-logo {
+  flex: 0 0 180px;
+  text-align: center;
+}
+.project-logo img {
+  max-width: 100%;
+  max-height: 120px;
+}
+.project-body {
+  flex: 1;
+}
+.project-title {
+  margin-bottom: 0.25rem;
+}
+.project-badge img {
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+@media (max-width: 576px) {
+  .project-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .project-logo {
+    flex-basis: auto;
+  }
 }
