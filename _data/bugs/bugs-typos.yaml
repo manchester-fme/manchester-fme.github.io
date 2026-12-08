@@ -1,0 +1,146 @@
+highlighted: ["GCC", "Clang", "Go", "rustc", "Z3", "cvc5", "Lean", "PyTorch", "DuckDB", "PHP", "Erlang", "slang (SystemVerilog)", "C# (Roslyn)", "Qiskit", "kotlinc"]
+bugs:
+  - {"title": "Internal compiler error: len larger than cap for OSLICEHEADER", "target": "Go", "status": "fixed", "link": "https://github.com/golang/go/issues/77919", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on inverted slice range", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/77940", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in do_type", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/77937", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error on variable initialization cycle with arithmetic", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78121", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error on declaration cycle hidden by higher-order function call", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78174", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on const block declaration cycle with arithmetic", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78175", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault in Map_index_expression::do_flatten on compile-time index out of range", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78176", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on non-integer argument to make of channel", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78356", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in flatten_append on undefined variable in slice of append argument", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78357", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on indexing undefined array with constant global", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78472", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in do_get_backend on shifting negative integer by variable", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78471", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: verify_gimple failed on function using aliased static union member", "target": "GCC", "status": "fixed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124850", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in expand_simple_operations with -O3: expected ssa_name, have integer_cst", "target": "GCC", "status": "fixed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124891", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on large bitfield width", "target": "Clang", "status": "duplicate", "link": "https://github.com/llvm/llvm-project/issues/191816", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on select with nested arrays", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/9293", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on integer arithmetic with power", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/9309", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: expecting positive value on loop iterating by math.MinInt64", "target": "Go", "status": "fixed", "link": "https://github.com/golang/go/issues/78641", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure on unreachable code when checking proof", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12604", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on select with real arrays", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12607", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on xor formula", "target": "Z3", "status": "confirmed", "link": "https://github.com/Z3Prover/z3/issues/9319", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on floating point", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/9319#issuecomment-4263080588", "found-by": "Lu Maltsis"}
+  - {"title": "Unsoundness on recursive function definition", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/9346", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on formula with datatypes", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5-projects/issues/786", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on string concatenation", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5-projects/issues/784#issuecomment-4276645847", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on defined function using distinct", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/9309#issuecomment-4288918309", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on integer array", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5-projects/issues/788", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on integer arithmetic", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12631", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure in conv_proof_generator.cpp:234", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5-projects/issues/787", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on sequences and sets", "target": "Z3", "status": "confirmed", "link": "https://github.com/Z3Prover/z3/issues/9319#issuecomment-4371299237", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure in proof_node_manager.cpp:245 on get-timeout-core", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12630", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on formula with datatypes (resurfaced)", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12632", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on floating point and bitvectors", "target": "Z3", "status": "confirmed", "link": "https://github.com/Z3Prover/z3/issues/9319#issuecomment-4313403958", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in ssa_range_prop.rs:168", "target": "rustc", "status": "fixed", "link": "https://github.com/rust-lang/rust/issues/155836", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: prepwrite bad offset on too large index in global struct array", "target": "Go", "status": "fixed", "link": "https://github.com/golang/go/issues/78974", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in lower_bound, at value-range.h:636", "target": "GCC", "status": "fixed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125039", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in clean, at tree-ssa-pre.cc:2166", "target": "GCC", "status": "fixed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125040", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in count_type_elements, at expr.cc:7095", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/78975", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: verify_gimple failed without optimizations", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125090", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in get_partitioning_class, at symtab.cc:2203 with link-time optimizations", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125091", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in Scalar.cpp:42", "target": "PyTorch", "status": "fixed", "link": "https://github.com/pytorch/pytorch/issues/182283", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on checking models in incremental solving of nested bool arrays", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12648", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on nested arrays of reals", "target": "Z3", "status": "confirmed", "link": "https://github.com/Z3Prover/z3/issues/9319#issuecomment-4371548466", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: out of range for uint", "target": "Go", "status": "fixed", "link": "https://github.com/golang/go/issues/79252", "found-by": "Lu Maltsis"}
+  - {"title": "Panic on ndarray index out of bounds for shape", "target": "Qiskit", "status": "fixed", "link": "https://github.com/Qiskit/qiskit/issues/16152", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure in quantifiers_attributes.cpp:221", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12663", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on quantified integer arithmetic", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/9309#issuecomment-4419919252", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on datatypes", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12670", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in extract_insn, at recog.cc:2894", "target": "GCC", "status": "fixed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125373", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on mixed real and integer arithmetic", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12683", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on real arithmetic", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/9309#issuecomment-4525111232", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in python_arg_parser.cpp:1782", "target": "PyTorch", "status": "fixed", "link": "https://github.com/pytorch/pytorch/issues/184877", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: verify_gimple failed on loop over zero-length array", "target": "GCC", "status": "fixed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125453", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on self-subscripted variable", "target": "GCC", "status": "fixed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125454", "found-by": "Lu Maltsis"}
+  - {"title": "Panic in vf2.rs:387: float scores must not return nan", "target": "Qiskit", "status": "fixed", "link": "https://github.com/Qiskit/qiskit/issues/16267", "found-by": "Lu Maltsis"}
+  - {"title": "Panic in sparse_observable/mod.rs:834: duplicate qubit in remapped term", "target": "Qiskit", "status": "fixed", "link": "https://github.com/Qiskit/qiskit/issues/16268", "found-by": "Lu Maltsis"}
+  - {"title": "Panic in token_swapper.rs:141: no entry found for key", "target": "Qiskit", "status": "confirmed", "link": "https://github.com/Qiskit/qiskit/issues/16269", "found-by": "Lu Maltsis"}
+  - {"title": "Floating point exception on monitor Stat with zero window size", "target": "PyTorch", "status": "confirmed", "link": "https://github.com/pytorch/pytorch/issues/184878", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure in proof_node_manager.cpp:245", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12709", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in DECL_FUNCTION_CODE, at tree.h:4484", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125487", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on sorts", "target": "Z3", "status": "confirmed", "link": "https://github.com/Z3Prover/z3/issues/9309#issuecomment-4587401821", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in eval_context.rs:620", "target": "rustc", "status": "confirmed", "link": "https://github.com/rust-lang/rust/issues/157197", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault in FloatExprEvaluator", "target": "Clang", "status": "confirmed", "link": "https://github.com/llvm/llvm-project/issues/200673", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault in calculate", "target": "Clang", "status": "confirmed", "link": "https://github.com/llvm/llvm-project/issues/201418", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on builtin prefetch with large argument", "target": "Clang", "status": "fixed", "link": "https://github.com/llvm/llvm-project/issues/201448", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on shifts", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125588", "found-by": "Lu Maltsis"}
+  - {"title": "Wrong complex128 to go.shape.float64 conversion in function passed as value", "target": "Go", "status": "fixed", "link": "https://github.com/golang/go/issues/79812", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in Statement.cpp:65 on usage of super outside of class", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/1862", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in Instructions.cpp:776", "target": "Clang", "status": "fixed", "link": "https://github.com/llvm/llvm-project/issues/202061", "found-by": "Lu Maltsis"}
+  - {"title": "Missing input validation in SynthesizeRZRotations", "target": "Qiskit", "status": "confirmed", "link": "https://github.com/Qiskit/qiskit/issues/16384", "found-by": "Lu Maltsis"}
+  - {"title": "Panic on bad cache in SynthesizeRZRotations", "target": "Qiskit", "status": "fixed", "link": "https://github.com/Qiskit/qiskit/issues/16385", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on function logic", "target": "Z3", "status": "confirmed", "link": "https://github.com/Z3Prover/z3/issues/9309#issuecomment-4642482058", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in expand_call, at calls.cc:3766", "target": "GCC", "status": "duplicate", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125673", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in MachineFrameInfo.h:556", "target": "Clang", "status": "confirmed", "link": "https://github.com/llvm/llvm-project/issues/202340", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on pow of self-referential array", "target": "JerryScript", "status": "reported", "link": "https://github.com/jerryscript-project/jerryscript/issues/5290", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on Math.floor of self-referential array", "target": "JerryScript", "status": "reported", "link": "https://github.com/jerryscript-project/jerryscript/issues/5290#issuecomment-4659596318", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in ExprConstant.cpp:3451", "target": "Clang", "status": "duplicate", "link": "https://github.com/llvm/llvm-project/issues/202705", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in CGRecordLayoutBuilder.cpp:1203", "target": "Clang", "status": "duplicate", "link": "https://github.com/llvm/llvm-project/issues/119207#issuecomment-4661834030", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in SemaChecking.cpp:12602", "target": "Clang", "status": "fixed", "link": "https://github.com/llvm/llvm-project/issues/203575", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on bitvectors", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12746", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure in proof_node_manager.cpp:245 when checking proof", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12754", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: invalid heap allocated var without Heapaddr", "target": "Go", "status": "fixed", "link": "https://github.com/golang/go/issues/80097", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on integer arrays due to function accepted as store argument", "target": "Z3", "status": "confirmed", "link": "https://github.com/Z3Prover/z3/issues/9319#issuecomment-4767895192", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure when checking proof of real arithmetic", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12761", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on malformed literal", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/1884", "found-by": "Lu Maltsis"}
+  - {"title": "MatchError on duplicate case class parameter", "target": "scalac", "status": "confirmed", "link": "https://github.com/scala/bug/issues/13186", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in Diagnostics.cpp:69: !arg.empty()", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/1888", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in Diagnostics.cpp:136: location", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/1889", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in Statement.cpp:65: blocks.empty()", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/1890", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on regex", "target": "Z3", "status": "confirmed", "link": "https://github.com/Z3Prover/z3/issues/9319#issuecomment-4858186986", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure when checking model of bitvectors", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12794", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in possible_polymorphic_call_targets, at ipa-devirt.cc:3325", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=126268", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure when checking proof of regex", "target": "cvc5", "status": "confirmed", "link": "https://github.com/cvc5/cvc5/issues/12797", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in do_lower, at statements.cc:6917", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/80463", "found-by": "Lu Maltsis"}
+  - {"title": "Ungraceful handling of stack overflow", "target": "JerryScript", "status": "reported", "link": "https://github.com/jerryscript-project/jerryscript/issues/5300", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model in QF_FP", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/10175", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in expressions.cc:2104", "target": "gccgo", "status": "reported", "link": "https://github.com/golang/go/issues/80515", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in SemaTemplateInstantiate.cpp:4792: declaration not instantiated in this scope", "target": "Clang", "status": "confirmed", "link": "https://github.com/llvm/llvm-project/issues/212239", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure: _returnTypesOpt is not null", "target": "C# (Roslyn)", "status": "fixed", "link": "https://github.com/dotnet/roslyn/issues/84641", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: BoundConversion default not found in the map", "target": "C# (Roslyn)", "status": "fixed", "link": "https://github.com/dotnet/roslyn/issues/84642", "found-by": "Lu Maltsis"}
+  - {"title": "NoClassDefFoundError instead of stack overflow on large arithmetic expression", "target": "kotlinc", "status": "fixed", "link": "https://youtrack.jetbrains.com/issue/KT-88026/large-arithmetic-expression-causes-java.lang.NoClassDefFoundError-instead-of-stackoverflow", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in pass lint_module: no match of right hand side value", "target": "Erlang", "status": "fixed", "link": "https://github.com/erlang/otp/issues/11397", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure on compound assignment: node.Type.IsErrorType() || type.Type.IsErrorType()", "target": "C# (Roslyn)", "status": "fixed", "link": "https://github.com/dotnet/roslyn/issues/84675", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in pass lint_module: bad argument", "target": "Erlang", "status": "fixed", "link": "https://github.com/erlang/otp/issues/11401", "found-by": "Lu Maltsis"}
+  - {"title": "Internal consistency check failure: bad_arg_type", "target": "Erlang", "status": "fixed", "link": "https://github.com/erlang/otp/issues/11400", "found-by": "Lu Maltsis"}
+  - {"title": "Crash on modulo by zero in constant evaluation", "target": "kotlinc", "status": "confirmed", "link": "https://youtrack.jetbrains.com/issue/KT-88099/Int.mod-crashes-on-division-by-zero-in-constant-evaluation", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in pass beam_ssa_opt on indexing tuples with 2^24", "target": "Erlang", "status": "fixed", "link": "https://github.com/erlang/otp/issues/11413", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in pass sys_core_fold", "target": "Erlang", "status": "fixed", "link": "https://github.com/erlang/otp/issues/11414", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: no function clause matching beam_types:join", "target": "Erlang", "status": "fixed", "link": "https://github.com/erlang/otp/issues/11415", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on real arithmetic", "target": "Z3", "status": "duplicate", "link": "https://github.com/Z3Prover/z3/issues/9319#issuecomment-5143430668", "found-by": "Lu Maltsis"}
+  - {"title": "Crash on compound assignment to method call: cannot invoke Type.getTag()", "target": "OpenJDK", "status": "reported", "link": null, "found-by": "Lu Maltsis"}
+  - {"title": "Crash on compound assignment to invalid left-hand side: store unsupported", "target": "OpenJDK", "status": "reported", "link": null, "found-by": "Lu Maltsis"}
+  - {"title": "Heap corruption on broken session id", "target": "PHP", "status": "fixed", "link": "https://github.com/php/php-src/issues/23043", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in build_data_member_initialization, at constexpr.cc:462", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=126699", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in zend_memnstr: end >= p", "target": "PHP", "status": "fixed", "link": "https://github.com/php/php-src/issues/23106", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: bad type on very large arrays passed as arguments", "target": "Go", "status": "fixed", "link": "https://github.com/golang/go/issues/80896", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in cyclic-reference checker", "target": "kotlinc", "status": "fixed", "link": "https://youtrack.jetbrains.com/issue/KT-88576/Assertion-Error-on-cyclic-reference-using-increment", "found-by": "Lu Maltsis"}
+  - {"title": "Null pointer member access in SOAP server", "target": "PHP", "status": "fixed", "link": "https://github.com/php/php-src/issues/23447", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: suggestion must not have overlapping parts", "target": "rustc", "status": "fixed", "link": "https://github.com/rust-lang/rust/issues/161213", "found-by": "Lu Maltsis"}
+  - {"title": "Parser crash on malformed infix type", "target": "scalac", "status": "fixed", "link": "https://github.com/scala/bug/issues/13190", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure when checking proof of incremental regex", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/12884", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: rewrite cycle detected on long integer arithmetic chain", "target": "Go", "status": "fixed", "link": "https://github.com/golang/go/issues/81060", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: tree check: expected class", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127057", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure: !context.getCompilation().isFrozen()", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/1940", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure: path.lsp && path.rootSymbol()", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/1941", "found-by": "Lu Maltsis"}
+  - {"title": "Segmentation fault on regex", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/10651", "found-by": "Lu Maltsis"}
+  - {"title": "Invalid model on trigonometric functions", "target": "Z3", "status": "fixed", "link": "https://github.com/Z3Prover/z3/issues/10653", "found-by": "Lu Maltsis"}
+  - {"title": "Use after free on CASE with subquery", "target": "DuckDB", "status": "fixed", "link": "https://github.com/duckdb/duckdb/security/advisories/GHSA-v4v3-63rm-c6fg", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in verify_mask, at value-range.cc:3125", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127162", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in S_sprintf_is_multiconcatable: o->op_flags & OPf_STACKED", "target": "Perl", "status": "duplicate", "link": "https://github.com/Perl/perl5/issues/16522#issuecomment-5553692296", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in sv.c:7654: SvIS_FREED(sv)", "target": "Perl", "status": "duplicate", "link": "https://github.com/Perl/perl5/issues/14716#issuecomment-5553800115", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in zend_gc_delref: p->refcount > 0", "target": "PHP", "status": "fixed", "link": "https://github.com/php/php-src/issues/23586", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error in gimplify_expr, at gimplify.cc:21371", "target": "GCC", "status": "confirmed", "link": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127560", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure: iter.candidate->type == XML_ELEMENT_NODE", "target": "PHP", "status": "fixed", "link": "https://github.com/php/php-src/issues/23887", "found-by": "Lu Maltsis"}
+  - {"title": "Internal consistency check failure on bsl", "target": "Erlang", "status": "fixed", "link": "https://github.com/erlang/otp/issues/11686", "found-by": "Lu Maltsis"}
+  - {"title": "Internal compiler error: argument_widened", "target": "Erlang", "status": "fixed", "link": "https://github.com/erlang/otp/issues/12149", "found-by": "Lu Maltsis"}
+  - {"title": "Fatal failure in proof_node_manager.cpp:245 on datatypes", "target": "cvc5", "status": "fixed", "link": "https://github.com/cvc5/cvc5/issues/13155", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure: noteLocation", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/2129", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure: width SVInt::MAX_BITS", "target": "slang", "status": "fixed", "link": "https://github.com/MikePopoloski/slang/issues/2130", "found-by": "Lu Maltsis"}
+  - {"title": "Ill-typed proof from simp on heterogeneous inputs", "target": "Lean", "status": "reported", "link": "https://github.com/leanprover/lean4/issues/16826", "found-by": "Lu Maltsis"}
+  - {"title": "Partial proof with unassigned metavariables sent to kernel after failed cases tactic", "target": "Lean", "status": "reported", "link": "https://github.com/leanprover/lean4/issues/16827", "found-by": "Lu Maltsis"}
+  - {"title": "Ill-typed term sent to kernel after error recovery from unknown identifier", "target": "Lean", "status": "reported", "link": "https://github.com/leanprover/lean4/issues/16828", "found-by": "Lu Maltsis"}
+  - {"title": "Ill-typed term sent to kernel by grind after unresolved typeclass", "target": "Lean", "status": "reported", "link": "https://github.com/leanprover/lean4/issues/16899", "found-by": "Lu Maltsis"}
+  - {"title": "Kernel-rejected proof from grind on match statements", "target": "Lean", "status": "reported", "link": "https://github.com/leanprover/lean4/issues/16902", "found-by": "Lu Maltsis"}
+  - {"title": "Assertion failure in php_stream_seek: stream->position >= 0", "target": "PHP", "status": "duplicate", "link": "https://github.com/php/php-src/issues/26094", "found-by": "Lu Maltsis"}

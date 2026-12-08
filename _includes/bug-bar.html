@@ -1,0 +1,23 @@
+{% assign fixed = include.bugs | where: 'status', 'fixed' | size %}
+{% assign confirmed = include.bugs | where: 'status', 'confirmed' | size %}
+{% assign wontfix = include.bugs | where: 'status', 'wontfix' | size %}
+{% assign reported = include.bugs | where: 'status', 'reported' | size %}
+{% assign dupinv = include.bugs | where_exp: 'bug', "bug.status == 'duplicate' or bug.status == 'invalid'" | size %}
+{% assign duplicates = include.bugs | where: 'status', 'duplicate' | size %}
+{% if duplicates == 0 %}{% assign dupinv_label = 'Invalid' %}{% elsif duplicates == dupinv %}{% assign dupinv_label = 'Duplicate' %}{% else %}{% assign dupinv_label = 'Duplicate/invalid' %}{% endif %}
+{% assign counted = fixed | plus: confirmed | plus: wontfix | plus: reported %}
+{% assign total = counted | plus: dupinv %}
+{% capture summary %}{{ fixed }} fixed, {{ confirmed | plus: fixed }} confirmed, {% if wontfix > 0 %}{{ wontfix }} won't fix, {% endif %}{{ total }} reported{% if dupinv > 0 %}, {{ dupinv }} {{ dupinv_label | downcase }}{% endif %}{% endcapture %}
+<a href="#{{ include.anchor }}" class="bug-row" aria-label="{{ include.name | escape }}: {{ summary }}" data-summary="{{ summary }}">
+    <span class="bug-name">{{ include.name | escape }}</span>
+    <span class="bug-track">
+        <span class="bug-bar" style="width: {{ total | times: 100.0 | divided_by: include.max }}%">
+            {% if fixed > 0 %}<i class="bug-fixed" style="flex-grow: {{ fixed }}"></i>{% endif %}
+            {% if confirmed > 0 %}<i class="bug-confirmed" style="flex-grow: {{ confirmed }}"></i>{% endif %}
+            {% if wontfix > 0 %}<i class="bug-wontfix" style="flex-grow: {{ wontfix }}"></i>{% endif %}
+            {% if reported > 0 %}<i class="bug-reported" style="flex-grow: {{ reported }}"></i>{% endif %}
+            {% if dupinv > 0 %}<i class="bug-dupinv" style="flex-grow: {{ dupinv }}"></i>{% endif %}
+            <span class="bug-total">{{ total }}</span>
+        </span>
+    </span>
+</a>

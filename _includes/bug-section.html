@@ -1,0 +1,14 @@
+{% assign bugs = include.data.bugs %}
+{% assign campaign = include.title | slugify %}
+{% assign targets = bugs | group_by: 'target' | sort: 'size' | reverse %}
+
+<details class="bug-section">
+    <summary>
+        <h3>{{ include.title }}</h3>
+        <span class="bug-count">{{ bugs.size }} bug{% if bugs.size != 1 %}s{% endif %}</span>
+    </summary>
+    {% include bug-chart.html data=include.data campaign=campaign %}
+    {% for target in targets %}
+        {% include bug-target.html target=target campaign=campaign %}
+    {% endfor %}
+</details>

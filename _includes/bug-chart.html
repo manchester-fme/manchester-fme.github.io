@@ -1,0 +1,34 @@
+{% assign charted = "bug.status == 'fixed' or bug.status == 'confirmed' or bug.status == 'wontfix' or bug.status == 'reported'" %}
+{% assign targets = include.data.bugs | group_by: 'target' | sort: 'size' | reverse %}
+{% assign fixed = include.data.bugs | where: 'status', 'fixed' | size %}
+{% assign confirmed = include.data.bugs | where: 'status', 'confirmed' | size | plus: fixed %}
+{% assign wontfix = include.data.bugs | where: 'status', 'wontfix' | size %}
+{% assign reported = include.data.bugs | where_exp: 'bug', charted | size %}
+{% assign rejected = "bug.status == 'duplicate' or bug.status == 'invalid'" %}
+{% assign dupinv = include.data.bugs | where_exp: 'bug', rejected | size %}
+{% assign duplicates = include.data.bugs | where: 'status', 'duplicate' | size %}
+{% if duplicates == 0 %}{% assign dupinv_label = 'Invalid' %}{% elsif duplicates == dupinv %}{% assign dupinv_label = 'Duplicate' %}{% else %}{% assign dupinv_label = 'Duplicate/invalid' %}{% endif %}
+{% assign max = 0 %}
+{% for target in targets %}
+    {% if include.data.highlighted contains target.name %}
+        {% assign counted = target.items | where_exp: 'bug', charted | size %}
+        {% assign counted = target.items | where_exp: 'bug', rejected | size | plus: counted %}
+        {% if counted > max %}{% assign max = counted %}{% endif %}
+    {% endif %}
+{% endfor %}
+
+<div class="bug-chart">
+    <div class="bug-legend">
+        <span><i class="bug-fixed"></i>Fixed ({{ fixed }})</span>
+        <span><i class="bug-confirmed"></i>Confirmed ({{ confirmed }})</span>
+        {% if wontfix > 0 %}<span><i class="bug-wontfix"></i>Won't fix ({{ wontfix }})</span>{% endif %}
+        <span><i class="bug-reported"></i>Reported ({{ reported | plus: dupinv }})</span>
+        {% if dupinv > 0 %}<span><i class="bug-dupinv"></i>{{ dupinv_label }} ({{ dupinv }})</span>{% endif %}
+    </div>
+    {% for target in targets %}
+        {% if include.data.highlighted contains target.name %}
+            {% capture anchor %}{{ include.campaign }}-{{ target.name | slugify }}{% endcapture %}
+            {% include bug-bar.html anchor=anchor name=target.name bugs=target.items max=max %}
+        {% endif %}
+    {% endfor %}
+</div>

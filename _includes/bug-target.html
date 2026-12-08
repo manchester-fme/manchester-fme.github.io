@@ -1,0 +1,21 @@
+{% assign target = include.target %}
+<details class="bug-target" id="{{ include.campaign }}-{{ target.name | slugify }}">
+    <summary>
+        {{ target.name | escape }}
+        <span class="bug-count">{{ target.size }} bug{% if target.size != 1 %}s{% endif %}</span>
+    </summary>
+    {% for bug in target.items %}
+        <details class="bug">
+            <summary>{{ bug.title | escape }}</summary>
+            <ul>
+                <li><b>Status:</b> {{ bug.status | escape }}</li>
+                {% if bug.found-by != "" %}
+                    <li><b>Found by:</b> {{ bug.found-by | escape }}</li>
+                {% endif %}
+                {% if bug.link %}
+                    <li><b>Report:</b> <a href="{{ bug.link | escape }}">{{ bug.link | escape }}</a></li>
+                {% endif %}
+            </ul>
+        </details>
+    {% endfor %}
+</details>

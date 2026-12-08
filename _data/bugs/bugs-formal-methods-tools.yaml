@@ -1,0 +1,29 @@
+highlighted: ["ESBMC", "CBMC", "Kani"]
+bugs:
+  - {"title": "C: Missed undefined behavior in switch expression without cases", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10168", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed non-deterministic type argument of __builtin_object_size", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10186", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed invalid realloc of non-malloced pointer", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10301", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed invalid format string", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10303", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed division by zero inside sizeof", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10786", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed undefined behavior of out-of-bounds pointer arithmetic", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10787", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed out-of-range tm values", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10789", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed non-null-terminated string passed through va_list with --printf-check", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10973", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed invalid free of string literal", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10972", "found-by": "Lu Maltsis"}
+  - {"title": "C: Wrong handling of negative third operand of lseek", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/11097", "found-by": "Lu Maltsis"}
+  - {"title": "C: Missed non-positive VLA size in pointer-to-VLA", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/11094", "found-by": "Lu Maltsis"}
+  - {"title": "C: Wrong handling of havocked object", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/11096", "found-by": "Lu Maltsis"}
+  - {"title": "C: Wrong handling of sprintf with non-literal string", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/11698", "found-by": "Lu Maltsis"}
+  - {"title": "Python: Missed subscript of None", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/11273", "found-by": "Lu Maltsis"}
+  - {"title": "Python: Wrong result on sum of slices of heterogeneous lists", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10813", "found-by": "Lu Maltsis"}
+  - {"title": "Python: Wrong result on violated type annotations of arguments", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10970", "found-by": "Lu Maltsis"}
+  - {"title": "Python: Wrong type inferred for variables assigned by ~", "target": "ESBMC", "status": "fixed", "link": "https://github.com/esbmc/esbmc/issues/10971", "found-by": "Lu Maltsis"}
+  - {"title": "Missed undefined behavior in switch expression without cases", "target": "CBMC", "status": "reported", "link": "https://github.com/diffblue/cbmc/issues/9403", "found-by": "Lu Maltsis"}
+  - {"title": "Missed invalid format string", "target": "CBMC", "status": "reported", "link": "https://github.com/diffblue/cbmc/issues/9445", "found-by": "Lu Maltsis"}
+  - {"title": "Missed division by zero inside sizeof", "target": "CBMC", "status": "reported", "link": "https://github.com/diffblue/cbmc/issues/9498", "found-by": "Lu Maltsis"}
+  - {"title": "False alarm on loop invariant with concrete value", "target": "Kani", "status": "confirmed", "link": "https://github.com/model-checking/kani/issues/5243", "found-by": "Lu Maltsis"}
+  - {"title": "Missed undefined behavior of goto on NULL", "target": "CBMC", "status": "reported", "link": "https://github.com/diffblue/cbmc/issues/9551", "found-by": "Lu Maltsis"}
+  - {"title": "Missed side effects in array initializers", "target": "CBMC", "status": "reported", "link": "https://github.com/diffblue/cbmc/issues/9655", "found-by": "Lu Maltsis"}
+  - {"title": "Wrong handling of isnan", "target": "KLEE", "status": "reported", "link": "https://github.com/klee/klee/issues/1850", "found-by": "Lu Maltsis"}
+  - {"title": "Missed division by zero in comparisons", "target": "CBMC", "status": "reported", "link": "https://github.com/diffblue/cbmc/issues/9656", "found-by": "Lu Maltsis"}
+  - {"title": "Missed NULL return of failed realloc", "target": "IKOS", "status": "reported", "link": "https://github.com/NASA-SW-VnV/ikos/issues/343", "found-by": "Lu Maltsis"}
+  - {"title": "Missed invalid free of offset pointer", "target": "IKOS", "status": "reported", "link": "https://github.com/NASA-SW-VnV/ikos/issues/344", "found-by": "Lu Maltsis"}

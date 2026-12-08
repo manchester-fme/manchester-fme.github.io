@@ -1,0 +1,24 @@
+---
+layout: default
+title: Found Bugs
+---
+
+{% include bug-section.html title="Formal Methods Tools" data=site.data.bugs.bugs-formal-methods-tools %}
+{% include bug-section.html title="Typos (Typed Template Fuzzing)" data=site.data.bugs.bugs-typos %}
+{% include bug-section.html title="Project Yin-Yang" data=site.data.bugs.bugs-yy %}
+
+<script>
+    function unfold(hash) {
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        for (let el = target; el; el = el.parentElement) {
+            if (el.tagName === 'DETAILS') el.open = true;
+        }
+        target.scrollIntoView();
+    }
+    document.querySelectorAll('a.bug-row').forEach(function (bar) {
+        bar.addEventListener('click', function () { unfold(bar.hash); });
+    });
+    window.addEventListener('hashchange', function () { unfold(location.hash); });
+    unfold(location.hash);
+</script>

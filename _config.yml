@@ -35,6 +35,8 @@ navigation:
     link: /#people
   - title: Projects
     link: /projects.html
+  - title: Found Bugs
+    link: /found-bugs.html
   #- title: Publications
     #link: /publications.html
   #- title: Impact 
