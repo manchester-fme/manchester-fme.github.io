@@ -1,18 +1,19 @@
-{% assign charted = "bug.status == 'fixed' or bug.status == 'confirmed' or bug.status == 'wontfix' or bug.status == 'reported'" %}
 {% assign targets = include.data.bugs | group_by: 'target' | sort: 'size' | reverse %}
 {% assign fixed = include.data.bugs | where: 'status', 'fixed' | size %}
 {% assign confirmed = include.data.bugs | where: 'status', 'confirmed' | size | plus: fixed %}
 {% assign wontfix = include.data.bugs | where: 'status', 'wontfix' | size %}
-{% assign reported = include.data.bugs | where_exp: 'bug', charted | size %}
-{% assign rejected = "bug.status == 'duplicate' or bug.status == 'invalid'" %}
-{% assign dupinv = include.data.bugs | where_exp: 'bug', rejected | size %}
+{% assign reported = include.data.bugs | where: 'status', 'reported' | size | plus: confirmed | plus: wontfix %}
 {% assign duplicates = include.data.bugs | where: 'status', 'duplicate' | size %}
+{% assign dupinv = include.data.bugs | where: 'status', 'invalid' | size | plus: duplicates %}
 {% if duplicates == 0 %}{% assign dupinv_label = 'Invalid' %}{% elsif duplicates == dupinv %}{% assign dupinv_label = 'Duplicate' %}{% else %}{% assign dupinv_label = 'Duplicate/invalid' %}{% endif %}
+{% assign statuses = 'fixed,confirmed,wontfix,reported,duplicate,invalid' | split: ',' %}
 {% assign max = 0 %}
 {% for target in targets %}
     {% if include.data.highlighted contains target.name %}
-        {% assign counted = target.items | where_exp: 'bug', charted | size %}
-        {% assign counted = target.items | where_exp: 'bug', rejected | size | plus: counted %}
+        {% assign counted = 0 %}
+        {% for status in statuses %}
+            {% assign counted = target.items | where: 'status', status | size | plus: counted %}
+        {% endfor %}
         {% if counted > max %}{% assign max = counted %}{% endif %}
     {% endif %}
 {% endfor %}

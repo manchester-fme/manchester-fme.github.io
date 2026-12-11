@@ -2,8 +2,8 @@
 {% assign confirmed = include.bugs | where: 'status', 'confirmed' | size %}
 {% assign wontfix = include.bugs | where: 'status', 'wontfix' | size %}
 {% assign reported = include.bugs | where: 'status', 'reported' | size %}
-{% assign dupinv = include.bugs | where_exp: 'bug', "bug.status == 'duplicate' or bug.status == 'invalid'" | size %}
 {% assign duplicates = include.bugs | where: 'status', 'duplicate' | size %}
+{% assign dupinv = include.bugs | where: 'status', 'invalid' | size | plus: duplicates %}
 {% if duplicates == 0 %}{% assign dupinv_label = 'Invalid' %}{% elsif duplicates == dupinv %}{% assign dupinv_label = 'Duplicate' %}{% else %}{% assign dupinv_label = 'Duplicate/invalid' %}{% endif %}
 {% assign counted = fixed | plus: confirmed | plus: wontfix | plus: reported %}
 {% assign total = counted | plus: dupinv %}
