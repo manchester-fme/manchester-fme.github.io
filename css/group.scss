@@ -110,20 +110,20 @@ a > .fa {
     padding: 0.35em 1em;
     border-radius: 999px;
     background: $manchester-yellow;
-    color: $manchester-violet;
+    color: #000;
     border: 2px solid $manchester-violet;
     box-shadow: 0 3px 10px rgba(40, 20, 70, 0.15);
 }
 .bug-count-btn:hover,
 .bug-count-btn:focus {
-    color: $manchester-violet;
+    color: #000;
     text-decoration: none;
 }
 .bug-count-btn .fa-bug {
     font-size: 1.35em;
     vertical-align: -0.12em;
     margin-right: 0.2em;
-    color: #2a1340;
+    color: #000;
 }
 .bug-count-btn strong {
     color: inherit;
