@@ -39,6 +39,27 @@ role-tables:
       <li>Security</li>
     </ul>
     </div>
+
+    {% comment %} Sum of all bugs across every list in _data/bugs/*.yaml {% endcomment %}
+    {% assign bug_sum = 0 %}
+    {% for list in site.data.bugs %}
+      {% assign n = list[1].bugs.size | default: 0 %}
+      {% assign bug_sum = bug_sum | plus: n %}
+    {% endfor %}
+    {% comment %} US-style thousands separator, e.g. 2,057 {% endcomment %}
+    {% assign bug_str = bug_sum | append: "" %}
+    {% if bug_sum >= 1000 %}
+      {% assign bug_k = bug_sum | divided_by: 1000 %}
+      {% assign bug_r = bug_sum | modulo: 1000 | prepend: "00" | slice: -3, 3 %}
+      {% assign bug_str = bug_k | append: "," | append: bug_r %}
+    {% endif %}
+    {% if bug_sum > 0 %}
+    <div class="text-right">
+      <a class="bug-count-btn" href="{{ site.base }}/found-bugs.html">
+        <i class="fa fa-bug" aria-hidden="true"></i> <strong>{{ bug_str }}</strong> bugs found
+      </a>
+    </div>
+    {% endif %}
 </div>
 </div>
 </section>
