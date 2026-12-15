@@ -571,3 +571,19 @@ li.nav-link active {
     margin-left: 6.25rem;
   }
 }
+
+/* Small "new" badge for highlighted navigation items */
+.nav-new-badge {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  vertical-align: super;
+  color: #fff;
+  background-color: #dc3545;
+  border-radius: 0.6rem;
+}

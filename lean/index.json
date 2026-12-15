@@ -1,0 +1,104 @@
+[
+  {
+    "number": 200,
+    "title": "lean: simp produces ill-typed proofs on heterogenous inputs",
+    "state": "open",
+    "html_url": "https://github.com/lmaltsis/bugs/issues/200",
+    "created_at": "2026-11-27T12:45:32Z",
+    "closed_at": null,
+    "labels": [
+      "strategy:generative",
+      "target:lean",
+      "lang:lean"
+    ],
+    "comments": 5
+  },
+  {
+    "number": 201,
+    "title": "lean: failed cases tactic sends partial proof to kernel with unassigned metavariables",
+    "state": "open",
+    "html_url": "https://github.com/lmaltsis/bugs/issues/201",
+    "created_at": "2026-11-27T12:57:38Z",
+    "closed_at": null,
+    "labels": [
+      "strategy:generative",
+      "target:lean",
+      "lang:lean"
+    ],
+    "comments": 2
+  },
+  {
+    "number": 202,
+    "title": "lean: error recovery during unknown identifier sends ill-typed term to kernel",
+    "state": "open",
+    "html_url": "https://github.com/lmaltsis/bugs/issues/202",
+    "created_at": "2026-11-27T13:04:04Z",
+    "closed_at": null,
+    "labels": [
+      "strategy:generative",
+      "target:lean",
+      "lang:lean"
+    ],
+    "comments": 5
+  },
+  {
+    "number": 203,
+    "title": "lean: grind? hands the kernel an ill-typed term if the original has an elaborator error",
+    "state": "closed",
+    "html_url": "https://github.com/lmaltsis/bugs/issues/203",
+    "created_at": "2026-11-30T12:02:43Z",
+    "closed_at": "2026-11-30T13:21:45Z",
+    "labels": [
+      "unreported",
+      "strategy:generative",
+      "target:lean",
+      "lang:lean"
+    ],
+    "comments": 3
+  },
+  {
+    "number": 204,
+    "title": "lean: grind gives kernel an ill-typed term after unresolved typeclass",
+    "state": "open",
+    "html_url": "https://github.com/lmaltsis/bugs/issues/204",
+    "created_at": "2026-11-30T13:04:09Z",
+    "closed_at": null,
+    "labels": [
+      "strategy:generative",
+      "target:lean",
+      "lang:lean"
+    ],
+    "comments": 2
+  },
+  {
+    "number": 205,
+    "title": "lean: grind produces kernel-rejected proof for match statements",
+    "state": "open",
+    "html_url": "https://github.com/lmaltsis/bugs/issues/205",
+    "created_at": "2026-11-30T13:06:55Z",
+    "closed_at": null,
+    "labels": [
+      "strategy:generative",
+      "target:lean",
+      "lang:lean"
+    ],
+    "comments": 2
+  },
+  {
+    "number": 206,
+    "title": "lean: can crash the elaborator with out of bounds index",
+    "state": "closed",
+    "html_url": "https://github.com/lmaltsis/bugs/issues/206",
+    "created_at": "2026-12-04T13:03:44Z",
+    "closed_at": "2026-12-05T15:18:17Z",
+    "labels": [
+      "unchecked",
+      "unreduced",
+      "unreported",
+      "strategy:generative",
+      "target:lean",
+      "lang:lean"
+    ],
+    "comments": 2
+  }
+]

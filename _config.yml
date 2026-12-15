@@ -41,7 +41,10 @@ navigation:
     #link: /publications.html
   #- title: Impact 
     #link: /impact.html
-  - title: Recruiting  
-    link: /recruiting.html
+  - title: Open Position
+    link: /phd-position.html
+    new: true
+  #- title: Recruiting
+    #link: /recruiting.html
   #- title: Code
     #link: /code.html

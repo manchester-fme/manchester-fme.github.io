@@ -44,7 +44,7 @@
                         <li class="nav-item" >
                             <a class="nav-link {{ maybe-active }}"
                                href="{{ site.base }}{{ item.link }}">
-                                {{ item.title }}
+                                {{ item.title }}{% if item.new %}<span class="nav-new-badge">new</span>{% endif %}
                             </a>
                         </li>
 
