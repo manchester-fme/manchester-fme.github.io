@@ -143,6 +143,11 @@
   .deadline .k { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
   .deadline .v { font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: 16pt; margin-top: .8mm; line-height: 1.1; }
   .deadline .d { font-size: 8pt; font-weight: 600; margin-top: .5mm; }
+  .actions { display: flex; align-items: center; gap: 6mm; flex-wrap: wrap; margin-top: 1mm; }
+  .btn { display: inline-flex; align-items: center; gap: 2mm; background: var(--yellow); color: var(--violet-deep); font-weight: 800; font-size: 11pt; text-decoration: none; padding: 2.8mm 6mm; border-radius: 2.5mm; box-shadow: 0 3px 12px rgba(0,0,0,.3); transition: background .15s, transform .15s; }
+  .btn:hover { background: #fff; transform: translateY(-1px); }
+  .btn .arrow { font-size: 12pt; }
+  .details a { color: var(--violet); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .6mm; }
   .url { text-align: center; font-size: 8pt; color: var(--muted); padding: 2.5mm 0 3mm; letter-spacing: .03em; }
 
   /* ---------- Phone-width screen view ---------- */
@@ -199,6 +204,7 @@
         <h2>The project</h2>
         <p>Formal verifiers such as <b>Lean</b>, <b>Dafny</b> and <b>Verus</b> have become critical infrastructure for validating AI-generated mathematics and code. They now sit inside AI code-generation loops and training reward signals, yet were built for good-faith users.</p>
         <p>In July 2026, an AI-assisted Lean proof claimed to disprove the Collatz conjecture. Two independent checkers accepted it, but it exploited bugs in both of them. SMT-based verifiers are also unstable: a proof can fail after renaming a variable. <b>Can we trust formal verifiers in the AI era?</b></p>
+        <p class="details">More details: <a href="https://www.findaphd.com/phds/project/school-of-engineering-phd-scholarships-ai-vs-formal-verification-soundness-and-stability-under-attack/?p202659">findaphd.com</a></p>
       </section>
 
 
@@ -243,7 +249,9 @@
         <li><b>Transcripts</b><span>Bachelor's and, if applicable, Master's</span></li>
         <li><b>Two references</b><span>Two referees who write recommendation letters</span></li>
       </ol>
-      <div class="mail">Application Portal: <a href="https://pgapplication.manchester.ac.uk/psc/apply/EMPLOYEE/SA/c/CIBAA_MNU.UMOAA_LOGIN_CMP.GBL?FolderPath=PORTAL_ROOT_OBJECT.HCAD_STUDENT_ADMISSIONS.CIBAA_ONLINE_ADM.UM_OAA_PORTALS.UMOAA_LOGIN_CMP&amp;IsFolder=false&amp;IgnoreParamTempl=FolderPath%2cIsFolder">pgapplication.manchester.ac.uk</a></div>
+      <div class="actions">
+        <a class="btn" href="https://pgapplication.manchester.ac.uk/psc/apply/EMPLOYEE/SA/c/CIBAA_MNU.UMOAA_LOGIN_CMP.GBL?FolderPath=PORTAL_ROOT_OBJECT.HCAD_STUDENT_ADMISSIONS.CIBAA_ONLINE_ADM.UM_OAA_PORTALS.UMOAA_LOGIN_CMP&amp;IsFolder=false&amp;IgnoreParamTempl=FolderPath%2cIsFolder">Apply via the Application Portal <span class="arrow">&rarr;</span></a>
+      </div>
     </div>
   </footer>
 
